@@ -295,7 +295,7 @@ export const navigationHelpers = {
   }
 };
 
-export default {
+const menuConfig = {
   userMenuItems,
   adminMenuItems,
   nimManagementSubItems,
@@ -309,3 +309,5 @@ export default {
   getMenuItemWithBadge,
   navigationHelpers
 };
+
+export default menuConfig;

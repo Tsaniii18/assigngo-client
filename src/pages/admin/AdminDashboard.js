@@ -21,10 +21,10 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { suratApi } from '../../services/api/suratApi';
 import { userApi } from '../../services/api/userApi';
-import LoadingSpinner, { SkeletonCard } from '../../components/common/LoadingSpinner';
+import { SkeletonCard } from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/surat/StatusBadge';
 import { formatDate, getRelativeTime } from '../../utils/dateUtils';
-import { handleConnectionError, safeApiCall, validateApiResponse } from '../../services/utils/errorHandler';
+import { handleConnectionError, safeApiCall } from '../../services/utils/errorHandler';
 
 const AdminDashboard = () => {
   const { user } = useAuth();
@@ -250,6 +250,8 @@ const AdminDashboard = () => {
 
   useEffect(() => {
     fetchDashboardData();
+    // fetchDashboardData is intentionally invoked once when the dashboard mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleRefresh = () => {

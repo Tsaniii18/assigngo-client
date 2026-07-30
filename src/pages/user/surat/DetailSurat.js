@@ -13,8 +13,6 @@ import {
   AlertCircle,
   Download,
   RefreshCw,
-  Upload,
-  X,
   MessageSquare,
   Award,
   Info
@@ -37,8 +35,6 @@ const DetailSurat = () => {
   const [surat, setSurat] = useState(null);
   const [history, setHistory] = useState([]);
   const [error, setError] = useState(null);
-  const [uploading, setUploading] = useState(false);
-  const [uploadError, setUploadError] = useState(null);
 
   const fetchSuratDetail = async (isRefresh = false) => {
     try {
@@ -101,41 +97,10 @@ const DetailSurat = () => {
     }
   };
 
-  const handleFileUpload = async (event) => {
-    const file = event.target.files[0];
-    if (!file) return;
-
-    if (file.size > 10 * 1024 * 1024) {
-      setUploadError('Ukuran file tidak boleh lebih dari 10MB');
-      return;
-    }
-
-    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-    if (!allowedTypes.includes(file.type)) {
-      setUploadError('Format file tidak didukung. Gunakan PDF, DOC, atau DOCX');
-      return;
-    }
-
-    try {
-      setUploading(true);
-      setUploadError(null);
-
-      console.log('File upload not implemented yet:', file.name);
-
-      setUploadError('Fitur upload file belum tersedia. Silakan hubungi admin.');
-
-      event.target.value = '';
-    } catch (err) {
-      console.error('Upload error:', err);
-      const handled = handleApiError(err);
-      setUploadError(handled.message);
-    } finally {
-      setUploading(false);
-    }
-  };
-
   useEffect(() => {
     if (id) fetchSuratDetail();
+    // The detail is fetched when its route id changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
   const handleBack = () => navigate('/surat');

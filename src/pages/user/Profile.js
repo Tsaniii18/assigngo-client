@@ -9,14 +9,11 @@ import {
   CheckCircle,
   AlertCircle,
   Shield,
-  Calendar,
-  RefreshCw,
   Edit3
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { userApi } from '../../services/api/userApi';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { handleApiError } from '../../services/utils/errorHandler';
 
 const Profile = () => {
   const { user, loading: authLoading } = useAuth();

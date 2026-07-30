@@ -13,17 +13,14 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
-import { useAuth } from '../../../context/AuthContext';
 import { suratApi } from '../../../services/api/suratApi';
-import LoadingSpinner, { SkeletonTable } from '../../../components/common/LoadingSpinner';
+import { SkeletonTable } from '../../../components/common/LoadingSpinner';
 import StatusBadge from '../../../components/surat/StatusBadge';
 import { formatDate, getRelativeTime } from '../../../utils/dateUtils';
 import { handleApiError } from '../../../services/utils/errorHandler';
-import { SURAT_STATUS } from '../../../utils/constants';
 
 const ListSurat = () => {
   const navigate = useNavigate();
-  const { getUserId } = useAuth();
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);

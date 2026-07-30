@@ -395,7 +395,7 @@ export const debugApiResponse = (response, context = 'API Response') => {
   return response;
 };
 
-export default {
+const errorHandler = {
   handleApiError,
   handleConnectionError,
   handleFormError,
@@ -407,3 +407,5 @@ export default {
   extractArrayFromResponse,
   debugApiResponse
 };
+
+export default errorHandler;

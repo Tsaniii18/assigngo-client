@@ -1,7 +1,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { authApi } from '../services/api/authApi';
-import { USER_ROLES, API_MESSAGES } from '../utils/constants';
+import { USER_ROLES } from '../utils/constants';
 
 const AuthContext = createContext();
 
@@ -25,8 +25,6 @@ export const AuthProvider = ({ children }) => {
         const userData = localStorage.getItem('userData');
 
         if (accessToken && userData) {
-          const parsedUser = JSON.parse(userData);
-
           try {
             const profileData = await authApi.getProfile();
             console.log('Profile data during init:', profileData);

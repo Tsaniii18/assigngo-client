@@ -4,27 +4,20 @@ import { Link } from 'react-router-dom';
 import {
   Users,
   Search,
-  Filter,
   Eye,
-  Edit,
   Trash2,
   RefreshCw,
   UserPlus,
   Shield,
   User,
-  Calendar,
-  Mail,
-  Phone,
-  MoreVertical,
   CheckCircle,
   XCircle,
   AlertCircle,
   FileText,
-  Settings
 } from 'lucide-react';
 import { userApi } from '../../services/api/userApi';
 import { suratApi } from '../../services/api/suratApi';
-import LoadingSpinner, { SkeletonTable } from '../../components/common/LoadingSpinner';
+import { SkeletonTable } from '../../components/common/LoadingSpinner';
 import { formatDate, getRelativeTime } from '../../utils/dateUtils';
 import { handleApiError } from '../../services/utils/errorHandler';
 
@@ -160,6 +153,8 @@ const UserManagement = () => {
 
   useEffect(() => {
     fetchUsers();
+    // fetchUsers is intentionally invoked once when the page mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

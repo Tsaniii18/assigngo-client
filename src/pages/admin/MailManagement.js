@@ -4,24 +4,20 @@ import { useNavigate } from 'react-router-dom';
 import {
   Mail,
   Search,
-  Filter,
   Eye,
   Download,
   RefreshCw,
-  Calendar,
   User,
   Clock,
   CheckCircle,
   XCircle,
   FileText,
   AlertTriangle,
-  Archive,
-  MoreVertical,
   ExternalLink
 } from 'lucide-react';
 import { suratApi } from '../../services/api/suratApi';
 import { userApi } from '../../services/api/userApi';
-import LoadingSpinner, { SkeletonTable } from '../../components/common/LoadingSpinner';
+import { SkeletonTable } from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/surat/StatusBadge';
 import { formatDate, formatDateTime, getRelativeTime } from '../../utils/dateUtils';
 import { handleApiError } from '../../services/utils/errorHandler';
@@ -177,6 +173,8 @@ const MailManagement = () => {
 
   useEffect(() => {
     fetchMails();
+    // fetchMails is intentionally invoked once when the page mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -215,7 +213,7 @@ const MailManagement = () => {
 
     if (selectedDateRange !== 'all') {
       const now = new Date();
-      const filterDate = new Date();
+      let filterDate = new Date();
 
       switch (selectedDateRange) {
         case 'today':

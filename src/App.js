@@ -24,8 +24,6 @@ import MailApproval from './pages/admin/MailApproval';
 import StatisticsReports from './pages/admin/StatisticsReports';
 import NIMManagement from './pages/admin/NIMManagement';
 
-import NotFound from './pages/shared/NotFound';
-import Unauthorized from './pages/shared/Unauthorized';
 
 const AdminSettings = () => (
   <div className="bg-white rounded-lg shadow-sm p-6">

@@ -3,7 +3,7 @@ import axios from 'axios';
 
 export const API_CONFIG = {
   USER_SERVICE: {
-    baseURL: 'https://assigngo-user-424905547173.us-central1.run.app',
+    baseURL: process.env.REACT_APP_USER_SERVICE_URL,
     endpoints: {
       login: '/api/auth/login',
       register: '/api/auth/register',
@@ -15,7 +15,7 @@ export const API_CONFIG = {
     }
   },
   MAIL_SERVICE: {
-    baseURL: 'https://assigngo-mail-424905547173.us-central1.run.app',
+    baseURL: process.env.REACT_APP_MAIL_SERVICE_URL,
     endpoints: {
       createMail: '/api/mails',
       getUserMails: '/api/mails/user',

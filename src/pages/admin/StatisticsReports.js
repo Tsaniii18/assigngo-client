@@ -3,27 +3,22 @@ import React, { useState, useEffect } from 'react';
 import {
   BarChart3,
   TrendingUp,
-  Calendar,
   Users,
   FileText,
   Download,
   RefreshCw,
-  Filter,
-  PieChart,
   Activity,
   Clock,
   CheckCircle,
   XCircle,
-  Eye,
   ArrowUp,
   ArrowDown
 } from 'lucide-react';
 import { suratApi } from '../../services/api/suratApi';
 import { userApi } from '../../services/api/userApi';
-import LoadingSpinner, { SkeletonCard } from '../../components/common/LoadingSpinner';
+import { SkeletonCard } from '../../components/common/LoadingSpinner';
 import { formatDate, formatDateTime } from '../../utils/dateUtils';
 import { handleApiError } from '../../services/utils/errorHandler';
-import { SURAT_STATUS } from '../../utils/constants';
 
 const StatisticsReports = () => {
 
@@ -337,12 +332,16 @@ const StatisticsReports = () => {
 
   useEffect(() => {
     fetchStatisticsData();
+    // fetchStatisticsData is intentionally invoked once when the page mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
     if (!loading) {
       fetchStatisticsData(true);
     }
+    // Refreshing on dateRange changes is intentional; loading is only checked at trigger time.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateRange]);
 
   const handleRefresh = () => {

@@ -292,7 +292,7 @@ export const formatDateIndonesian = (date) => {
   }
 };
 
-export default {
+const dateUtils = {
   formatDate,
   formatDateTime,
   formatDateTimeWithSeconds,
@@ -312,3 +312,5 @@ export default {
   getDayName,
   formatDateIndonesian
 };
+
+export default dateUtils;

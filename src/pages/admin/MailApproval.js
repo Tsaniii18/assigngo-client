@@ -12,14 +12,11 @@ import {
   RefreshCw,
   AlertTriangle,
   Download,
-  MessageSquare,
-  Send,
-  Filter,
   Search
 } from 'lucide-react';
 import { suratApi } from '../../services/api/suratApi';
 import { userApi } from '../../services/api/userApi';
-import LoadingSpinner, { SkeletonTable } from '../../components/common/LoadingSpinner';
+import { SkeletonTable } from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/surat/StatusBadge';
 import { formatDate, formatDateTime, getRelativeTime } from '../../utils/dateUtils';
 import { handleApiError } from '../../services/utils/errorHandler';
@@ -165,6 +162,8 @@ const MailApproval = () => {
 
   useEffect(() => {
     fetchPendingMails();
+    // fetchPendingMails is intentionally invoked once when the page mounts.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {

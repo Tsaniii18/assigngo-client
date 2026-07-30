@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { suratApi } from '../../services/api/suratApi';
-import LoadingSpinner, { SkeletonCard } from '../../components/common/LoadingSpinner';
+import { SkeletonCard } from '../../components/common/LoadingSpinner';
 import StatusBadge from '../../components/surat/StatusBadge';
 import { formatDate, getRelativeTime } from '../../utils/dateUtils';
 import { handleApiError } from '../../services/utils/errorHandler';

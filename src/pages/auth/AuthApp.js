@@ -100,41 +100,6 @@ const validateForm = () => {
   return Object.keys(errors).length === 0;
 };
 
-const handleUsernameChange = (e) => {
-  const cleanValue = e.target.value.trim();
-  setFormData(prev => ({
-    ...prev,
-    username: cleanValue
-  }));
-};
-
-const validateUsername = (username) => {
-  if (!username) return { valid: false, message: 'Username wajib diisi' };
-
-  const trimmed = username.trim();
-
-  if (trimmed.length === 0) {
-    return { valid: false, message: 'Username wajib diisi' };
-  }
-
-  if (trimmed.length < 3) {
-    return { valid: false, message: 'Username minimal 3 karakter' };
-  }
-
-  if (trimmed.length > 20) {
-    return { valid: false, message: 'Username maksimal 20 karakter' };
-  }
-
-  if (!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(trimmed)) {
-    return {
-      valid: false,
-      message: 'Username harus dimulai dengan huruf dan hanya boleh berisi huruf, angka, dan underscore'
-    };
-  }
-
-  return { valid: true };
-};
-
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage({ text: '', type: '' });
